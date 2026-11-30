@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { @apply bg-fog font-sans text-neutral-900 antialiased; }
+:focus-visible { outline: 2px solid #5b2ca0; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+@layer utilities {
+  /* Folder-tab silhouettes (Figma card shapes). Wrap in a filter:drop-shadow parent for shadows. */
+  .shape-notch-top {
+    clip-path: polygon(0 0, 22% 0, 28% 8%, 72% 8%, 78% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .shape-tab-left {
+    clip-path: polygon(0 0, 44% 0, 52% 64px, 100% 64px, 100% 100%, 0 100%);
+  }
+  .shape-notch-right {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0);
+  }
+  .shape-notch-top-right {
+    clip-path: polygon(0 4%, 62% 4%, 70% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .text-metal {
+    background-image: linear-gradient(180deg, #5a5a5a 0%, #e6e6e6 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+}
