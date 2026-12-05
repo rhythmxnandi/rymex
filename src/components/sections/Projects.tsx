@@ -37,12 +37,12 @@ const projectLabels: Record<(typeof projects)[number]["id"], typeof virgoLabel> 
 export default function Projects() {
   return (
     <section id="projects" className="drop-shadow-[0_24px_30px_rgba(0,0,0,0.3)]">
-      <div className="relative z-10 flex h-16 items-end justify-end pb-1 pr-[4%] sm:h-[64px] sm:translate-y-4 sm:items-center sm:pb-0">
+      <div className="relative z-10 flex h-16 left-4 lg:left-0 translate-y-20 items-center justify-end pr-[4%] sm:translate-y-4">
       
         <Image
           src={caseStudiesHeading}
           alt="Case Studies"
-          className="lg:w-[350px] lg:pt-20 w-[150px]"
+          className="lg:w-[350px] lg:pt-20 w-[185px]"
         />
      
       </div>

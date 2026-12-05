@@ -1,5 +1,5 @@
 import Image from "next/image";
-import aboutArtwork from "../../../assets/About section.png";
+import aboutArtwork from "../../../assets/About section (new).png";
 import mobileAboutArtwork from "../../../assets/Phone about section.webp";
 
 export default function About() {

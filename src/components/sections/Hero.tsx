@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Navbar from "@/components/layout/Navbar";
-import coverArtwork from "../../../assets/Cover image.png";
+import coverArtwork from "../../../assets/Cover page (new).png";
 import mobileCoverArtwork from "../../../assets/Phone cover page.webp";
 
 export default function Hero() {
   return (
-    <section id="home" className="relative w-full overflow-hidden md:-ml-[7%] md:w-[114%]">
+    <section id="home" className="relative left-1/2 -mt-6 w-screen -translate-x-1/2 overflow-hidden md:left-auto md:mt-0 md:-ml-[7%] md:w-[114%] md:translate-x-0">
       <Navbar />
       <Image
         src={coverArtwork}

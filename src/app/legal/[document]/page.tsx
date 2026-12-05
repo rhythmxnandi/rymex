@@ -52,13 +52,12 @@ export default function LegalPage({ params }: LegalPageProps) {
   const sections = content.split("\n\n").filter((section) => section !== "---");
   const title = sections.shift()?.replace(/^#\s*/, "") ?? documents[params.document].title;
   const updated = sections.shift()?.replace(/\*\*/g, "") ?? "";
-
   return (
     <main className="min-h-screen bg-fog text-neutral-900">
       <header className="border-b border-neutral-300 bg-black px-6 py-5 text-white sm:px-10">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-6">
           <Link href="/" className="text-sm font-bold tracking-[0.18em] transition-opacity hover:opacity-70">RHYTHM NANDI</Link>
-          <Link href="/" className="text-sm text-white/70 transition-colors hover:text-white">← Back to portfolio</Link>
+          <Link href="/" className="text-sm text-white/70 transition-colors hover:text-white">❮ Back to portfolio</Link>
         </div>
       </header>
 

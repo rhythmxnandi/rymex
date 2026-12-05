@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Connect from "@/components/sections/Connect";
+import ProjectScreenGallery from "@/components/projects/ProjectScreenGallery";
 import { projects } from "@/data/projects";
 
 type ProjectPageProps = { params: { slug: string } };
@@ -22,7 +23,7 @@ export default function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <>
-      <main className="min-h-screen bg-[#e5e5e5] px-4 py-6 text-[#333] sm:px-8 sm:py-8">
+      <main className="min-h-screen bg-[#e5e5e5] px-4 py-6 text-[#333] sm:px-8 sm:py-8 lg:min-h-0 lg:pb-16">
         <header className="mx-auto mb-8 flex justify-center sm:mb-12">
           <nav aria-label="Project navigation">
             <ul className="flex gap-5 text-sm font-semibold text-neutral-600 sm:gap-10 sm:text-base">
@@ -35,9 +36,9 @@ export default function ProjectPage({ params }: ProjectPageProps) {
 
         <article className="w-full overflow-hidden rounded-2xl bg-white shadow-xl">
           <div className="grid lg:grid-cols-2">
-            <section id="demo" className="min-h-[320px] overflow-hidden bg-black" aria-label={`${project.name} demo`}>
+            <section id="demo" className="min-h-[320px] overflow-hidden bg-black p-3 sm:p-4 lg:min-h-[440px] lg:p-0" aria-label={`${project.name} demo`}>
               <video
-                className="h-full min-h-[320px] w-full object-cover"
+                className="h-full min-h-[296px] w-full rounded-lg object-cover sm:min-h-[288px] lg:min-h-[440px] lg:rounded-none"
                 src={project.videoFile}
                 autoPlay
                 muted
@@ -47,16 +48,15 @@ export default function ProjectPage({ params }: ProjectPageProps) {
               />
             </section>
 
-            <section id="case-study" className="flex min-h-[320px] flex-col justify-center p-8 sm:p-12">
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-neutral-500">Selected project</p>
+            <section id="case-study" className="flex min-h-[320px] flex-col justify-center p-8 sm:p-12 lg:min-h-[440px]">
               <h1 className="mb-6 text-4xl font-bold tracking-tight text-neutral-900 sm:text-6xl">{project.name}</h1>
               <p className="max-w-xl text-sm leading-7 text-neutral-600 sm:text-base sm:leading-8">{project.description}</p>
             </section>
           </div>
 
           <div className="grid border-t border-neutral-200 sm:grid-cols-2">
-            <a href="#demo" className="border-b border-neutral-200 px-6 py-5 text-center font-semibold transition-colors hover:bg-neutral-50 sm:border-b-0 sm:border-r">Test Figma Prototype</a>
-            <a href="#case-study" className="px-6 py-5 text-center font-semibold transition-colors hover:bg-neutral-50">Read Case Study</a>
+            <ProjectScreenGallery projectId={project.id} projectName={project.name} screens={project.screens} />
+            <Link href={`/projects/${project.id}/about`} className="px-6 py-5 text-center font-semibold transition-colors hover:bg-neutral-50">More about the project</Link>
           </div>
         </article>
       </main>

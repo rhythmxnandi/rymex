@@ -14,6 +14,8 @@ export default function Connect() {
       <Link
         href="/legal/terms-and-conditions"
         aria-label="Read the Terms and Conditions"
+        target="_blank"
+        rel="noopener noreferrer"
         className="absolute left-[6%] top-[86%] h-[12%] w-[21%] rounded-md focus-visible:outline-white"
       />
       <Link
