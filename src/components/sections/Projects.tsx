@@ -37,7 +37,7 @@ const projectLabels: Record<(typeof projects)[number]["id"], typeof virgoLabel> 
 export default function Projects() {
   return (
     <section id="projects" className="drop-shadow-[0_24px_30px_rgba(0,0,0,0.3)]">
-      <div className="relative z-10 flex h-16 left-4 lg:left-0 translate-y-20 items-center justify-end pr-[4%] sm:translate-y-4">
+      <div className="relative z-10 flex h-16 left-4 lg:left-0 translate-y-16 items-center justify-end pr-[4%] sm:translate-y-4">
       
         <Image
           src={caseStudiesHeading}
@@ -75,7 +75,7 @@ export default function Projects() {
                   src={projectLabels[p.id]}
                   alt=""
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full translate-y-full opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+                  className="pointer-events-none absolute bottom-0 left-1/2 h-auto w-[96%] -translate-x-1/2 translate-y-full opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
                 />
               </Link>
             </li>

@@ -13,7 +13,12 @@ body { @apply bg-fog font-sans text-neutral-900 antialiased; }
     clip-path: polygon(0 0, 22% 0, 28% 8%, 72% 8%, 78% 0, 100% 0, 100% 100%, 0 100%);
   }
   .shape-tab-left {
-    clip-path: polygon(0 0, 44% 0, 52% 64px, 100% 64px, 100% 100%, 0 100%);
+    clip-path: polygon(0 0, 44% 0, 52% 44px, 100% 44px, 100% 100%, 0 100%);
+  }
+  @media (min-width: 640px) {
+    .shape-tab-left {
+      clip-path: polygon(0 0, 44% 0, 52% 64px, 100% 64px, 100% 100%, 0 100%);
+    }
   }
   .shape-notch-right {
     clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0);
