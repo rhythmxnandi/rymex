@@ -73,7 +73,7 @@ export default function Projects() {
           <Image
             src={showCaseStudies ? projectsHeading : caseStudiesHeading}
             alt={showCaseStudies ? "Projects" : "Case Studies"}
-            className={showCaseStudies ? "w-[150px] -translate-x-3 -translate-y-[3px] sm:w-[185px] lg:w-[350px] lg:translate-x-0 lg:translate-y-0 lg:pt-20" : "w-[185px] lg:w-[350px] lg:pt-20"}
+            className={showCaseStudies ? "w-[150px] -translate-x-3 -translate-y-[3px] sm:w-[185px] lg:w-[350px] lg:translate-x-0 lg:translate-y-0 lg:pt-20" : "w-[175px] -translate-x-2 -translate-y-[2px] sm:w-[185px] sm:translate-x-0 sm:translate-y-0 lg:w-[350px] lg:pt-20"}
           />
         </button>
       </div>

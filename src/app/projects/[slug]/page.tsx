@@ -42,9 +42,9 @@ export default function ProjectPage({ params }: ProjectPageProps) {
 
         <article className="w-full overflow-hidden rounded-2xl bg-white shadow-xl">
           <div className="grid lg:grid-cols-2">
-            <section id="demo" className="min-h-[320px] overflow-hidden bg-black p-3 sm:p-4 lg:min-h-[440px] lg:p-0" aria-label={`${project.name} demo`}>
+            <section id="demo" className="flex min-h-[320px] items-center justify-center overflow-hidden bg-black p-6 sm:p-8 lg:block lg:min-h-[440px] lg:p-0" aria-label={`${project.name} demo`}>
               <video
-                className="h-full min-h-[296px] w-full rounded-lg object-cover sm:min-h-[288px] lg:min-h-[440px] lg:rounded-none"
+                className="h-auto w-full rounded-lg object-contain lg:h-full lg:min-h-[440px] lg:w-full lg:rounded-none lg:object-cover"
                 src={project.videoFile}
                 autoPlay
                 muted
