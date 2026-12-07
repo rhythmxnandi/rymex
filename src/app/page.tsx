@@ -3,7 +3,7 @@ import Hero from "@/components/sections/Hero";
 import Projects from "@/components/sections/Projects";
 import About from "@/components/sections/About";
 import Connect from "@/components/sections/Connect";
-import taglineArtwork from "../../assets/I turn complex problems into intuitive digital experiences..png";
+import taglineArtwork from "../../assets/I turn complex problems into intuitive digital experiences..webp";
 
 export default function Home() {
   return (

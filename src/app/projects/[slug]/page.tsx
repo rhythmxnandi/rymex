@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Navbar from "@/components/layout/Navbar";
 import Connect from "@/components/sections/Connect";
 import ProjectScreenGallery from "@/components/projects/ProjectScreenGallery";
 import { projects } from "@/data/projects";
@@ -24,8 +25,13 @@ export default function ProjectPage({ params }: ProjectPageProps) {
   return (
     <>
       <main className="min-h-screen bg-[#e5e5e5] px-4 py-6 text-[#333] sm:px-8 sm:py-8 lg:min-h-0 lg:pb-16">
-        <header className="mx-auto mb-8 flex justify-center sm:mb-12">
-          <nav aria-label="Project navigation">
+        <header className="relative mx-auto mb-8 h-14 sm:mb-12">
+          <Navbar links={[
+            { label: "Home", href: "/#home" },
+            { label: "Projects", href: "/#projects" },
+            { label: "Contact", href: "/#contact" },
+          ]} />
+          <nav aria-label="Project navigation" className="hidden">
             <ul className="flex gap-5 text-sm font-semibold text-neutral-600 sm:gap-10 sm:text-base">
               <li><Link href="/" className="transition-colors hover:text-black">⌂ Home</Link></li>
               <li><Link href="/#projects" className="transition-colors hover:text-black">▣ Projects</Link></li>

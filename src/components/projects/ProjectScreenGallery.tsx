@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
 type ProjectScreenGalleryProps = {
   projectId: string;
@@ -54,7 +55,7 @@ export default function ProjectScreenGallery({ projectId, projectName, screens }
             <div className="relative flex min-h-0 flex-1 items-center justify-center">
               <button type="button" onClick={(event) => { event.stopPropagation(); showPrevious(); }} className="absolute left-0 z-10 grid h-12 w-12 place-items-center rounded-full bg-black/60 text-3xl text-white transition hover:bg-white hover:text-black sm:left-4 sm:h-14 sm:w-14" aria-label="Previous image">‹</button>
               <button type="button" onClick={(event) => { event.stopPropagation(); showNext(); }} className="absolute right-0 z-10 grid h-12 w-12 place-items-center rounded-full bg-black/60 text-3xl text-white transition hover:bg-white hover:text-black sm:right-4 sm:h-14 sm:w-14" aria-label="Next image">›</button>
-              <img src={imageSource} alt={`${projectName} screen ${activeScreen + 1}`} className="max-h-full max-w-full cursor-pointer rounded-lg object-contain shadow-2xl" onClick={close} />
+              <Image src={imageSource} alt={`${projectName} screen ${activeScreen + 1}`} fill sizes="100vw" className="cursor-pointer rounded-lg object-contain shadow-2xl" onClick={close} priority />
             </div>
             <p className="pt-3 text-center text-xs text-white/60 sm:pt-5">Tap the image or outside the gallery to close · Use arrow keys to navigate</p>
           </div>

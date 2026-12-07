@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import connectArtwork from "../../../assets/Connect section.png";
+import connectArtwork from "../../../assets/Connect section.webp";
 
 export default function Connect() {
   return (

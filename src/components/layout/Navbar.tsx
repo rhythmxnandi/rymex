@@ -3,7 +3,13 @@
 import { useState } from "react";
 import { site } from "@/data/site";
 
-export default function Navbar() {
+type NavigationLink = { label: string; href: string };
+
+type NavbarProps = {
+  links?: NavigationLink[];
+};
+
+export default function Navbar({ links = site.nav }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -28,7 +34,7 @@ export default function Navbar() {
         id="mobile-navigation"
         className={`${isOpen ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col border-t border-white/15 bg-black py-2 text-sm font-medium text-white shadow-lg md:hidden`}
       >
-        {site.nav.map((link) => (
+        {links.map((link) => (
           <li key={link.href}>
             <a href={link.href} onClick={() => setIsOpen(false)} className="block px-5 py-3 transition-colors hover:bg-white/10">{link.label}</a>
           </li>
@@ -36,7 +42,7 @@ export default function Navbar() {
       </ul>
 
       <ul className="mx-auto hidden justify-center gap-16 text-sm font-medium text-neutral-800 md:flex">
-        {site.nav.map((l) => (
+        {links.map((l) => (
           <li key={l.href}>
             <a href={l.href} className="transition-colors hover:text-black">{l.label}</a>
           </li>

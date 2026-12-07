@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Navbar from "@/components/layout/Navbar";
-import coverArtwork from "../../../assets/Cover page (new).png";
+import coverArtwork from "../../../assets/Cover page (new).webp";
 import mobileCoverArtwork from "../../../assets/Phone cover page.webp";
 
 export default function Hero() {
