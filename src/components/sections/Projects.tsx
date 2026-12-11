@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { projects } from "@/data/projects";
 import projectsHeading from "../../../assets/Projects heading.webp";
 import caseStudiesHeading from "../../../assets/Case studies heading.webp";
-import projectUnderwayArtwork from "../../../assets/Case study project underway.png";
+import projectUnderwayArtwork from "../../../assets/Case study project underway.webp";
 import virgoArtwork from "../../../assets/Virgo tile.webp";
 import fenderBudArtwork from "../../../assets/FenderBud tile.webp";
 import orbitPayArtwork from "../../../assets/OrbitPay tile.webp";
