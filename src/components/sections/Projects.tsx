@@ -122,18 +122,31 @@ export default function Projects() {
               />
             </div>
           ) : (
-            <a
+            
+<a
   href={
     p.id === "virgo"
       ? "https://virgo-delta-rouge.vercel.app/"
-      : "#"
+      : p.id === "fenderbud"
+        ? "https://fenderbudcasestudy.vercel.app/"
+        : undefined
   }
-  target={p.id === "virgo" ? "_blank" : undefined}
-  rel={p.id === "virgo" ? "noreferrer" : undefined}
+  target={
+    p.id === "virgo" || p.id === "fenderbud"
+      ? "_blank"
+      : undefined
+  }
+  rel={
+    p.id === "virgo" || p.id === "fenderbud"
+      ? "noreferrer"
+      : undefined
+  }
   aria-label={
     p.id === "virgo"
       ? "Open Virgo case study in a new tab"
-      : `${p.name} case study — link coming soon`
+      : p.id === "fenderbud"
+        ? "Open FenderBud case study in a new tab"
+        : `${p.name} case study — link coming soon`
   }
   className="group relative block overflow-hidden rounded-xl"
 >
