@@ -75,30 +75,78 @@ export default function Projects() {
   } as CSSProperties);
 
   const tiles = (side: "projects" | "case-studies") => (
-    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-[1.7%]" aria-label={side === "projects" ? "Projects" : "Case studies"}>
-      {(side === "case-studies" ? projects.slice(0, 4) : projects).map((p) => (
+  <ul
+    className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-[1.7%]"
+    aria-label={side === "projects" ? "Projects" : "Case studies"}
+  >
+    {(side === "case-studies" ? projects.slice(0, 4) : projects).map((p) => {
+      const isUnderway =
+        side === "case-studies" &&
+        (p.id === "orbitpay" || p.id === "vaulted");
+
+      const artwork = isUnderway
+        ? projectUnderwayArtwork
+        : projectArtwork[p.id];
+
+      return (
         <li key={p.id}>
           {side === "projects" ? (
-            <Link href={`/projects/${p.id}`} aria-label={`${p.name} project`} className="group relative block overflow-hidden rounded-xl">
-              <Image src={side === "case-studies" && (p.id === "orbitpay" || p.id === "vaulted") ? projectUnderwayArtwork : projectArtwork[p.id]} alt={`${p.name} project artwork`} className="h-auto w-full" sizes="(max-width: 640px) 100vw, (max-width: 1440px) 50vw, 720px" />
-              {!(side === "case-studies" && (p.id === "orbitpay" || p.id === "vaulted")) && (<Image src={projectLabels[p.id]} alt="" aria-hidden="true" className="pointer-events-none absolute bottom-0 left-1/2 h-auto w-[96%] -translate-x-1/2 translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100" />)}
+            <Link
+              href={`/projects/${p.id}`}
+              aria-label={`${p.name} project`}
+              className="group relative block overflow-hidden rounded-xl"
+            >
+              <Image
+                src={artwork}
+                alt={`${p.name} project artwork`}
+                className="h-auto w-full"
+                sizes="(max-width: 640px) 100vw, (max-width: 1440px) 50vw, 720px"
+              />
+
+              {!isUnderway && (
+                <Image
+                  src={projectLabels[p.id]}
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-0 left-1/2 h-auto w-[96%] -translate-x-1/2 translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+                />
+              )}
             </Link>
+          ) : isUnderway ? (
+            <div className="relative block overflow-hidden rounded-xl">
+              <Image
+                src={artwork}
+                alt={`${p.name} project artwork`}
+                className="h-auto w-full"
+                sizes="(max-width: 640px) 100vw, (max-width: 1440px) 50vw, 720px"
+              />
+            </div>
           ) : (
-            p.id === "orbitpay" || p.id === "vaulted" ? (
-              <div className="relative block overflow-hidden rounded-xl">
-                <Image src={projectUnderwayArtwork} alt={`${p.name} project artwork`} className="h-auto w-full" sizes="(max-width: 640px) 100vw, (max-width: 1440px) 50vw, 720px" />
-              </div>
-            ) : (
-            <a href="#" aria-label={`${p.name} case study — link coming soon`} className="group relative block overflow-hidden rounded-xl">
-              <Image src={side === "case-studies" && (p.id === "orbitpay" || p.id === "vaulted") ? projectUnderwayArtwork : projectArtwork[p.id]} alt={`${p.name} project artwork`} className="h-auto w-full" sizes="(max-width: 640px) 100vw, (max-width: 1440px) 50vw, 720px" />
-              {!(side === "case-studies" && (p.id === "orbitpay" || p.id === "vaulted")) && (<Image src={projectLabels[p.id]} alt="" aria-hidden="true" className="pointer-events-none absolute bottom-0 left-1/2 h-auto w-[96%] -translate-x-1/2 translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100" />)}
+            <a
+              href="#"
+              aria-label={`${p.name} case study — link coming soon`}
+              className="group relative block overflow-hidden rounded-xl"
+            >
+              <Image
+                src={artwork}
+                alt={`${p.name} project artwork`}
+                className="h-auto w-full"
+                sizes="(max-width: 640px) 100vw, (max-width: 1440px) 50vw, 720px"
+              />
+
+              <Image
+                src={projectLabels[p.id]}
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-0 left-1/2 h-auto w-[96%] -translate-x-1/2 translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+              />
             </a>
-            )
           )}
         </li>
-      ))}
-    </ul>
-  );
+      );
+    })}
+  </ul>
+);
 
   return (
     <section ref={sectionRef} id="projects" style={sectionStyle} className={`relative isolate overflow-hidden rounded-[20px] bg-black pb-6 pt-[72px] md:overflow-visible md:rounded-none md:bg-transparent md:p-0 md:transition-[height] md:duration-700 md:ease-in-out ${sectionWidth === null ? "md:aspect-[1790/1805]" : "md:aspect-auto md:h-[var(--frame-height)]"}`}>
