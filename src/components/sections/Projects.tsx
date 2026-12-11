@@ -123,10 +123,20 @@ export default function Projects() {
             </div>
           ) : (
             <a
-              href="#"
-              aria-label={`${p.name} case study — link coming soon`}
-              className="group relative block overflow-hidden rounded-xl"
-            >
+  href={
+    p.id === "virgo"
+      ? "https://virgo-delta-rouge.vercel.app/"
+      : "#"
+  }
+  target={p.id === "virgo" ? "_blank" : undefined}
+  rel={p.id === "virgo" ? "noreferrer" : undefined}
+  aria-label={
+    p.id === "virgo"
+      ? "Open Virgo case study in a new tab"
+      : `${p.name} case study — link coming soon`
+  }
+  className="group relative block overflow-hidden rounded-xl"
+>
               <Image
                 src={artwork}
                 alt={`${p.name} project artwork`}
