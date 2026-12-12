@@ -9,7 +9,7 @@ import "./globals.css";
 const pixel = Pixelify_Sans({ subsets: ["latin"], variable: "--font-pixel" });
 
 export const metadata: Metadata = {
-  title: "Rhythm Nandi | Graphic & UI/UX Designer",
+  title: "Rhythm Nandi | UI/UX, Visual Design & Prototyping",
   description: "I turn complex problems into intuitive digital experiences.",
 };
 
